@@ -319,6 +319,11 @@
       "permanent": true
     },
     {
+      "source": "/community",
+      "destination": "/rayfield",
+      "permanent": true
+    },
+    {
       "source": "/community/arrayfield",
       "destination": "/rayfield",
       "permanent": true
