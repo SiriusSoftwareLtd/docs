@@ -40,22 +40,32 @@ Quote that line when you report anything you hit on preview.
 
 ### Named icons
 
-Set `icon` to `"provider:name"`. Rayfield downloads and caches its built-in PNGs.
+Use a name anywhere a control accepts `icon`. Rayfield checks Lucide, Phosphor, Tabler and Fluent in that order. A prefix limits the search to one provider.
 
 ```lua
-local settings = window:CreateTab({ name = "Settings", icon = "rayfield:settings" })
+local home = window:CreateTab({ name = "Home", icon = "house" })
+local favourites = window:CreateTab({ name = "Favourites", icon = "phosphor:heart-fill" })
 ```
 
-The `rayfield` provider includes `search`, `settings`, `check`, `close`, `chevron`, `config`, `colorpicker`, `dot`, `minimise`, `maximise`, `banner` and `rayfield`. Names are case-sensitive.
+| Provider | Example |
+| --- | --- |
+| Lucide | `lucide:house` |
+| Phosphor | `phosphor:heart-fill` |
+| Tabler | `tabler:brand-discord` |
+| Fluent | `fluent:settings-20-filled` |
 
-For other providers, register relative paths to existing local PNGs before creating the controls. Each call replaces the provider’s list.
+Names such as `heartFill`, `heart_fill` and `heart-fill` work alike. Exact matches win. For names with at least four letters, Rayfield can correct a single typo after the first letter when only one spelling matches. For example, `setings` resolves to `lucide:settings`.
+
+Rayfield fetches the relevant part of the [catalog](https://github.com/SiriusSoftwareLtd/rayfield-gen2/tree/icon-assets) and the PNG on first use, then caches both. Named icons require `getcustomasset`. They stay blank in Studio, when a name is unresolved or when the file cannot load. Numeric asset IDs still work in Studio.
+
+Use `rayfield:settings` for Rayfield’s own settings icon. The `rayfield` provider includes `search`, `settings`, `check`, `close`, `chevron`, `config`, `colorpicker`, `dot`, `minimise`, `maximise`, `banner` and `rayfield`.
+
+Register local PNGs with relative paths before creating controls. Each call replaces that provider’s list. Rayfield’s own icon names and local names are case-sensitive and require a prefix.
 
 ```lua
 Rayfield:RegisterIcons("music", { play = "icons/play.png" })
 local audio = window:CreateTab({ name = "Audio", icon = "music:play" })
 ```
-
-Named icons require `getcustomasset`. If the function is missing, the file fails to load or the name is unknown, the icon stays blank. This includes Studio. Existing numeric asset IDs still work separately.
 
 ### Tab locks
 
