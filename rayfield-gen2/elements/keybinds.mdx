@@ -70,6 +70,10 @@ tab:CreateKeybind({
   Runs with the new key when the bind itself changes.
 </ResponseField>
 
+## Conflicts
+
+When you pick a key or mouse button another action uses, a notification names that action and your previous binding stays in place. Scripts and saved configurations can still share bindings. The menu key stays reserved.
+
 ## Hold mode
 
 By default `callback(key)` fires on each press. In hold mode it fires `callback(true)` once the key is held past the threshold and `callback(false)` on release, so a quick tap is ignored.

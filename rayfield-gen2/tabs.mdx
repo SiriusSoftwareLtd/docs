@@ -10,7 +10,7 @@ import ForgeBanner from '/snippets/forge-banner.mdx'
 
 ## Tabs
 
-`window:CreateTab(props)` adds a tab. The first visible tab opens automatically. A tab needs at least one of `name` or `icon`.
+`window:CreateTab(props)` adds a tab. The first unlocked tab opens automatically. A tab needs at least one of `name` or `icon`.
 
 Tabs sit in a strip under the title bar by default, or in a rail down the left with [`sidebarLayout = true`](/rayfield-gen2/windows).
 
@@ -28,6 +28,19 @@ local tab = window:CreateTab({ name = "Combat", icon = 93364949241311 })
 
 A tab creates any element, plus sections and groups. It also has `Select(noAnimation?)`, `Deselect(noAnimation?)`, and `Remove()`. Pass `true` to select or deselect without the animation.
 
+### Tab locks
+
+A locked tab blocks navigation and its keybinds. Set `locked` to `true` or a reason string. Locking the selected tab switches to another unlocked tab if one is available.
+
+```lua
+local rewards = window:CreateTab({ name = "Rewards", locked = "Reach level 5 to unlock rewards" })
+rewards:Unlock()
+rewards:Lock("Rewards are closed")
+print(rewards:IsLocked())
+```
+
+`SetEnabled(false)` disables the tab. After `SetEnabled(true)`, a manual lock still applies until you call `Unlock()`.
+
 ## Sections
 
 A section is a heading that labels the controls beneath it. `CreateSection` returns a handle that reorders like any element.
@@ -36,9 +49,19 @@ A section is a heading that labels the controls beneath it. `CreateSection` retu
 tab:CreateSection({ name = "Aiming", icon = 93364949241311 })
 ```
 
+### Collapsible sections
+
+A collapsible section controls the elements below it up to the next section in the same tab or column. Use `collapsed = true` to start closed. The section saves its state with the configuration unless you set `forgetState = true`. Give repeated headings distinct flags. Call `Collapse()`, `Expand()`, `Toggle()`, `SetCollapsed(boolean)` or `IsCollapsed()` on the section.
+
+```lua
+local audio = tab:CreateSection({ name = "Audio", collapsible = true, flag = "AudioSection" })
+tab:CreateToggle({ name = "Music" })
+audio:Collapse()
+```
+
 ### Sidebar sections
 
-`window:CreateSection(props)` heads the tab rail the way `tab:CreateSection` heads an element list, grouping the tabs created after it. Same props, and the handle it returns has `Remove()`.
+`window:CreateSection(props)` heads the tab rail the way `tab:CreateSection` heads an element list, grouping the tabs created after it. Pass `name` or `icon`. Sidebar headings have `Remove()` and cannot collapse.
 
 ```lua
 window:CreateSection({ name = "General" })

@@ -45,6 +45,10 @@ local window = Rayfield:CreateWindow({
   Put the tabs in a rail down the left instead of a strip across the top, and give the content its own card. The window is wider and shorter to suit it. On a narrow screen the rail keeps its icons and drops the labels. See [Tabs](/rayfield-gen2/tabs).
 </ResponseField>
 
+<ResponseField name="tagAlignment" type='"left" | "right"' default='"right"'>
+  Place [tags](/rayfield-gen2/tags) beside the window actions (`"right"`) or next to the title (`"left"`).
+</ResponseField>
+
 <ResponseField name="profile" type="string">
   A line under the player's name at the base of the sidebar rail. Leave it out and the name stands on its own. Sidebar layout only.
 </ResponseField>
@@ -98,7 +102,7 @@ local window = Rayfield:CreateWindow({
 
 ## Methods
 
-The window handle exposes everything you need at runtime.
+**Settings → Window → Reduced motion** skips window, tab and section transitions. Rayfield saves this preference.
 
 ### Building
 
@@ -107,7 +111,7 @@ The window handle exposes everything you need at runtime.
 </ResponseField>
 
 <ResponseField name="CreateTag(props)" type="Tag">
-  Add a pill beside the title. See [Tags](/rayfield-gen2/tags).
+  Add a tag to the title bar. See [Tags](/rayfield-gen2/tags).
 </ResponseField>
 
 ### Sidebar
@@ -190,6 +194,10 @@ The window handle exposes everything you need at runtime.
 
 <ResponseField name="Load(name?)" type="boolean">
   Load now.
+</ResponseField>
+
+<ResponseField name="ResetDefaults()" type="boolean, string?">
+  Restore script values and section states without prompting. See [defaults and error codes](/rayfield-gen2/saving#reset-to-defaults).
 </ResponseField>
 
 <ResponseField name="ListConfigs()" type="{ string }">

@@ -22,7 +22,7 @@ toggle:Set(true)     -- write
 
 ## Shared properties
 
-Every element accepts these on top of its own.
+Check the individual reference for the fields each element supports.
 
 <ResponseField name="name" type="string">
   The label.
@@ -36,9 +36,22 @@ Every element accepts these on top of its own.
   An icon shown beside the label.
 </ResponseField>
 
+## Search
+
+Search matches control names, descriptions, aliases and tab names. It checks both the original and translated labels. You can type letters in order, like `wlkspd` for **Walk Speed**. For English words of five or more letters, search also accepts a single typo such as `voluem` for **Volume**.
+
+```lua
+tab:CreateSlider({
+    name = "Field of View",
+    aliases = { "FOV", "Camera zoom" },
+    range = { 70, 120 },
+    value = 90,
+})
+```
+
 ## Value handles
 
-Every value element (toggle, slider, dropdown, input, keybind, color picker) follows the same shape.
+Every value element (toggle, slider, dropdown, input, keybind, color picker and custom control) follows the same shape.
 
 - Read the current value from `.value`.
 - Write it with `Set(value)`. This fires the callback, so the change actually takes effect.
@@ -52,9 +65,29 @@ fov:Set(100)        -- moves the slider and fires the callback
 fov:Set(90, true)   -- moves it silently
 ```
 
+## Changes and resets
+
+Toggles, sliders, dropdowns, inputs, keybinds, colour pickers and custom controls support `OnChanged` and `Reset`. A listener runs only when the value changes. Keybinds report the binding, and colour pickers pass the colour and alpha. Each subscription has its own `Disconnect()` method.
+
+```lua
+local volume = tab:CreateInput({ name = "Volume", value = "80", min = 0, max = 100 })
+local connection = volume:OnChanged(function(value)
+    print(value)
+end)
+volume:Set("40")
+connection:Disconnect()
+volume:Reset(true)
+```
+
+`Reset()` restores the initial value supplied by the script, before a saved configuration loaded. Passing `true` to `Reset` or as the second argument to `Set` skips callbacks and listeners. Dependent controls still update.
+
+## Labels and cleanup
+
+Use `SetName` and `SetIcon` on controls with a title and `SetDescription` on full-size controls that support descriptions. Renaming a control keeps its flag. `Destroy()` removes an element, its connections and its flag from the window. Destroying a group removes its children too.
+
 ## Flags
 
-Value elements save on their own under a key derived from their name. Pass an explicit `flag` when the name is localized, might be renamed, or could collide with another element. Set `forgetState = true` to skip saving entirely.
+Built-in value controls derive their save key from their name. Custom controls need a `flag` to save. Pass an explicit `flag` when the name is localized, might be renamed, or could collide with another element. Set `forgetState = true` to skip saving entirely.
 
 ```lua
 tab:CreateToggle({ name = "Auto Sprint", flag = "AutoSprint" })
@@ -62,9 +95,34 @@ tab:CreateToggle({ name = "Auto Sprint", flag = "AutoSprint" })
 
 Read or write any flag through `window.Flags`, `window:Get`, and `window:Set`. See [Saving](/rayfield-gen2/saving).
 
+## Conditional controls
+
+Pass a toggle to `visibleWhen` or `enabledWhen`. For other values, pass a source control and a test. The test receives the selected string for a single dropdown and a list for a multi-select dropdown.
+
+```lua
+local audio = tab:CreateSection({ name = "Audio", collapsible = true })
+local music = tab:CreateToggle({ name = "Music", value = true })
+local volume = tab:CreateInput({
+    name = "Volume", value = "80",
+    min = 0, max = 100,
+    visibleWhen = music,
+})
+local reset = tab:CreateButton({
+    name = "Reset volume",
+    enabledWhen = { source = volume, test = function(text)
+        return text ~= "80"
+    end },
+    callback = function()
+        volume:Reset()
+    end,
+})
+```
+
+Use `SetVisible(false)` to hide an element and `SetEnabled(false)` to disable an interactive control. Passing `true` restores the automatic rule. A manual lock stays in place until you call `Unlock()`.
+
 ## Locking
 
-Every element you can operate - button, toggle, slider, dropdown, input, keybind, color picker - can be locked. A locked element dims, stops taking input, and will not fire its callback. That last part is the one that matters: a lock that only greys the pixels is not a lock.
+Set `locked` to `true` or a reason string on an interactive control to block user input. Use `Lock` and `Unlock` to change it later.
 
 ```lua
 local farm = tab:CreateToggle({ name = "Auto Farm", description = "Collects while you idle." })
@@ -137,5 +195,8 @@ Every element handle can move within its tab.
   </Card>
   <Card title="Divider" icon="minus" href="/rayfield-gen2/elements/dividers">
     A rule across the page, or just room.
+  </Card>
+  <Card title="Custom" icon="blocks" href="/rayfield-gen2/elements/custom">
+    Render a control with your own Roblox instances.
   </Card>
 </CardGroup>

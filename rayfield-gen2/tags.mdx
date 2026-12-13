@@ -1,6 +1,6 @@
 ---
 title: Tags
-description: A small pill beside the window title.
+description: A small pill in the title bar.
 icon: tag
 ---
 
@@ -8,7 +8,7 @@ import ForgeBanner from '/snippets/forge-banner.mdx'
 
 <ForgeBanner />
 
-A tag is a small pill next to the window title, good for a status or a label. `window:CreateTag(props)` needs at least an icon or some text.
+Tags appear to the right of the title area beside the window actions. Set `tagAlignment = "left"` in `CreateWindow` to keep tags next to the title. `window:CreateTag(props)` needs at least an icon or some text.
 
 ```lua
 local tag = window:CreateTag({
