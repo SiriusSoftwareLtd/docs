@@ -68,7 +68,7 @@ tab:CreateDropdown({
 
 <ResponseField name=".value" type="{ string }">
   The current selection. Always a table, even in single mode — the choice is the first entry.
-  Only the callback unwraps it to a bare string in single mode.
+  The callback, `OnChanged` listeners and condition tests receive the selected string in single mode.
 </ResponseField>
 
 <ResponseField name="Set(value, skipCallback?)">

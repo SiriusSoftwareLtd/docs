@@ -1,0 +1,53 @@
+---
+title: Custom controls
+description: Build a control with your own Roblox instances and connect it to the window.
+icon: blocks
+---
+
+import ForgeBanner from '/snippets/forge-banner.mdx'
+
+<ForgeBanner />
+
+Use `tab:CreateCustom` for a control with a string, number or boolean value. Supply a `flag` to save it. The frame defaults to 40 pixels tall. Use camelCase property names.
+
+```lua
+local button
+local counter = tab:CreateCustom({
+    name = "Counter", value = 0, flag = "Counter", height = 44,
+    render = function(frame, control)
+        button = Instance.new("TextButton")
+        button.Size = UDim2.fromScale(1, 1)
+        button.Parent = frame
+        control:Connect(button.Activated, function()
+            control:Set(control.value + 1)
+        end)
+    end,
+    update = function(_, value, theme)
+        button.Text = tostring(value)
+        button.TextColor3 = theme.ContentColor
+        button.BackgroundColor3 = theme.FieldBackground
+    end,
+})
+```
+
+Gen2 removes the frame and disconnects signals registered through `control:Connect`. Return a cleanup function from `render` to release resources outside the frame.
+
+## Properties
+
+<ResponseField name="value" type="string | number | boolean" required>
+  The initial value. `Set` ignores values of another type and repeated values.
+</ResponseField>
+
+<ResponseField name="render(frame, control, theme)" type="function" required>
+  Build the contents of the frame once. Register input through `control:Connect(signal, callback)` to respect control and tab locks.
+</ResponseField>
+
+<ResponseField name="update(frame, value, theme)" type="function">
+  Refresh the display after rendering, when the value changes and when the theme changes.
+</ResponseField>
+
+<ResponseField name="callback(value)" type="function">
+  Runs when the value changes unless you pass `true` as the second argument to `Set`.
+</ResponseField>
+
+Use `name` and `aliases` for search. The control also supports `visibleWhen`, `enabledWhen`, `locked`, `OnChanged`, `Reset` and `Destroy`. See [shared methods and conditions](/rayfield-gen2/elements/overview).

@@ -1,6 +1,6 @@
 ---
 title: Icons
-description: Choose a Roblox image ID, look up a Gen2 1.3 icon by name, or register your own PNGs.
+description: Choose a Roblox image ID, look up an icon by name, or register your own PNGs.
 icon: image
 ---
 
@@ -26,11 +26,7 @@ local home = window:CreateTab({ name = "Home", icon = 93364949241311 })
 
 Use an image your experience can load. [Secure mode](/rayfield-gen2/secure-mode) restricts raw IDs and thumbnails.
 
-## Named icons in Gen2 1.3
-
-<Note>
-  Named icons require a build containing [the 1.3 changes](https://github.com/SiriusSoftwareLtd/rayfield-gen2/pull/144). Stable 1.2.8 and preview 1.2.3 only accept the image formats above. See [how to check your build](/rayfield-gen2/preview#check-your-build).
-</Note>
+## Named icons
 
 Use a short name for the default match. Include a provider to choose the artwork. Both examples below use the same name, but the second always uses Phosphor.
 
@@ -39,7 +35,7 @@ window:CreateTab({ name = "Home", icon = "house" })
 window:CreateTab({ name = "Properties", icon = "phosphor:house" })
 ```
 
-Named icons use `getcustomasset` exclusively. Roblox Studio leaves them blank. To share a script between Studio and a supported 1.3 runtime, choose the image before creating the control.
+Named icons use `getcustomasset` exclusively. Roblox Studio leaves them blank. To share a script between Studio and a runtime with file access and `getcustomasset`, choose the image before creating the control.
 
 ```lua
 local icon = if type(getcustomasset) == "function" then "house" else 93364949241311
@@ -90,9 +86,9 @@ Each call replaces the provider’s entire list. Local names are case-sensitive 
 
 ## Rayfield icons
 
-Use the numeric ID on 1.2 and in Studio. In 1.3, the `rayfield:` prefix selects the same artwork Rayfield uses in its interface. These names are case-sensitive.
+Use the numeric ID in Studio. The `rayfield:` prefix selects the same artwork Rayfield uses in its interface. These names are case-sensitive.
 
-| Name in 1.3 | Image ID |
+| Name | Image ID |
 | --- | --- |
 | `rayfield:banner` | `111263549366178` |
 | `rayfield:check` | `125626312718314` |
@@ -111,6 +107,6 @@ Use the numeric ID on 1.2 and in Studio. In 1.3, the `rayfield:` prefix selects 
 
 **The first icon takes a moment to appear.** Rayfield downloads the relevant name index and PNG on demand. It saves them to disk and shares simultaneous requests for the same file. Later uses in the same session reuse the registered asset.
 
-**All named icons are blank.** Check the build and whether the runtime supports `getcustomasset`, file access and downloads from `raw.githubusercontent.com`. Rayfield leaves a failed lookup blank. It never substitutes a Roblox ID.
+**All named icons are blank.** Check whether the runtime supports `getcustomasset`, file access and downloads from `raw.githubusercontent.com`. Rayfield leaves a failed lookup blank. It never substitutes a Roblox ID.
 
 **Only one icon is blank or looks different.** Copy its exact prefixed name from the list. For local PNGs, check the path and capitalisation, and make sure a later registration still includes that name.

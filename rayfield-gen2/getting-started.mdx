@@ -22,7 +22,7 @@ local Rayfield = loadstring(game:HttpGet("https://sirius.menu/gen2-preview"))()
 ```
 </CodeGroup>
 
-Stable is the release, and what your scripts should load. Preview is a rolling build from `dev` for trying what is coming next. See [Preview](/rayfield-gen2/preview).
+Use the stable loader for scripts you distribute. [Preview](/rayfield-gen2/preview) follows the development branch.
 
 ## Build a window
 
@@ -52,11 +52,11 @@ tab:CreateToggle({
 })
 ```
 
-The first visible tab opens automatically. The example uses a numeric image ID that works in Studio. See [Icons](/rayfield-gen2/icons) for other formats and the 1.3 name lists.
+The first unlocked tab opens automatically. The example uses a numeric image ID that works in Studio. See [Icons](/rayfield-gen2/icons) for other formats and lists of icon names.
 
 ## Turn on saving
 
-Pass a `configuration` table and the window remembers every value between sessions. Nothing else is required, and each value restores as its original type.
+Pass a `configuration` table to save control values and collapsible sections between sessions.
 
 ```lua
 local window = Rayfield:CreateWindow({

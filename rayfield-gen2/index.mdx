@@ -52,7 +52,7 @@ tab:CreateToggle({
 ```
 </CodeGroup>
 
-Stable is the release. [Preview](/rayfield-gen2/preview) is a rolling build from `dev`, for trying what is coming next.
+Use the stable loader for scripts you distribute. [Preview](/rayfield-gen2/preview) follows the development branch.
 
 ## Highlights
 
@@ -61,7 +61,7 @@ Stable is the release. [Preview](/rayfield-gen2/preview) is a rolling build from
     Built entirely in code with no marketplace model. [Secure mode](/rayfield-gen2/secure-mode) leaves nothing an anti-cheat can fingerprint.
   </Card>
   <Card title="Saves itself" icon="save">
-    Pass a `configuration` table and every value persists and restores as its original type. No boilerplate. See [Saving](/rayfield-gen2/saving).
+    Save control values and collapsible sections between sessions. See [Saving](/rayfield-gen2/saving).
   </Card>
   <Card title="Themed at runtime" icon="palette">
     Six built-in themes, or bring your own. Swap it live and every colour tweens across. See [Themes](/rayfield-gen2/themes).
@@ -90,10 +90,10 @@ Stable is the release. [Preview](/rayfield-gen2/preview) is a rolling build from
 
 ## Conventions
 
-Every property is optional unless marked required. Properties are camelCase, and PascalCase spellings work too, so `name` and `Name` both land.
+Use camelCase for property names, as shown in the examples.
 
-**[Icons](/rayfield-gen2/icons).** Anywhere an `icon` is accepted, pass an asset id number or an `rbxassetid://`, `rbxthumb://`, or `rbxasset://` string. Pass `nil`, `0`, or `""` for none. See [named icons in 1.3](/rayfield-gen2/icons#find-an-icon) for provider names and local PNGs.
+**[Icons](/rayfield-gen2/icons).** Anywhere an `icon` is accepted, pass an asset id number or an `rbxassetid://`, `rbxthumb://`, or `rbxasset://` string. Pass `nil`, `0`, or `""` for none. See [named icons](/rayfield-gen2/icons#find-an-icon) for provider names and local PNGs.
 
-**Flags.** Value elements save on their own under a key derived from their name. Pass an explicit `flag` when you want a stable key of your own. See [Saving](/rayfield-gen2/saving).
+**Flags.** Built-in value controls derive their save key from their name. [Custom controls](/rayfield-gen2/elements/custom) need an explicit `flag` to save. Pass an explicit `flag` when you want a stable key of your own. See [Saving](/rayfield-gen2/saving).
 
 **Reordering.** Every element handle can be moved within its tab with `MoveTo(index)`, `MoveToTop()`, `MoveToBottom()`, `MoveUp()`, and `MoveDown()`.

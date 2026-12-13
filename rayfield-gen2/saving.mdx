@@ -8,7 +8,7 @@ import ForgeBanner from '/snippets/forge-banner.mdx'
 
 <ForgeBanner />
 
-Pass a `configuration` table to `CreateWindow` and the window persists state for you. Every value element saves unless you set `forgetState = true`, and each value restores as its original type.
+Pass a `configuration` table to `CreateWindow` and the window persists state for you. Built-in value controls and collapsible sections save unless you set `forgetState = true`. [Custom controls](/rayfield-gen2/elements/custom) need an explicit `flag` to save.
 
 ```lua
 local window = Rayfield:CreateWindow({
@@ -38,7 +38,7 @@ window:Load()
 Reach any saved value by its flag, without holding on to the element handle.
 
 ```lua
-if window.Flags.AutoSprint then ... end   -- read a live value
+print(window.Flags.AutoSprint)            -- read a live value
 window.Flags.AutoSprint = false           -- set it, updates the UI and fires the callback
 
 window:Get("FieldOfView")                 -- the same read, as a method
@@ -67,3 +67,24 @@ window:DeleteConfig("PvP Loadout")
 <Note>
   When saving is enabled, the settings tab gains a **Configurations** section so players can save, load, overwrite, and delete configurations with no extra code.
 </Note>
+
+In **Rayfield Settings**, saving over an existing configuration opens a confirmation dialog. **Cancel** leaves the file unchanged. Calling `window:Save(name)` directly still saves without a prompt.
+
+## Reset to defaults
+
+**Reset to defaults** asks before restoring script controls and collapsible sections to their initial values. Rayfield preferences and separate named configurations stay as they were. With autosave enabled, Gen2 saves the result to the default configuration once.
+
+```lua
+local ok, reason = window:ResetDefaults()
+if not ok then
+    warn(reason)
+end
+```
+
+`window:ResetDefaults()` skips the dialog. It returns `true` on success or `false` and a reason on failure.
+
+| Reason | Meaning |
+| --- | --- |
+| `busy` | The window is loading or has unloaded. |
+| `control` | A control failed to reset or the window unloaded during the reset. |
+| `save` | The reset applied, but the default file could not be saved. |
