@@ -38,6 +38,34 @@ Quote that line when you report anything you hit on preview.
 
 ## Developer controls in 1.3.0
 
+### Named icons
+
+Use `rayfield:search` for a built-in icon. To add a provider, register relative paths to local PNG files before you create the controls.
+
+```lua
+Rayfield:RegisterIcons("music", { play = "icons/play.png" })
+local audio = window:CreateTab({ name = "Audio", icon = "music:play" })
+```
+
+Named icons require `getcustomasset`. If the function is missing, the file fails to load or the name is unknown, the icon stays blank. This includes Studio. Existing numeric asset IDs still work separately.
+
+### Tab locks
+
+Set `locked` to `true` or a reason to lock a tab or a control that supports locking. A locked tab blocks navigation and its keybinds.
+
+```lua
+local rewards = window:CreateTab({ name = "Rewards", locked = "Reach level 5 to unlock rewards" })
+rewards:Unlock()
+rewards:Lock("Rewards are closed")
+print(rewards:IsLocked())
+```
+
+### Window preferences
+
+Tags appear to the right of the title area beside the window actions. Set `tagAlignment = "left"` in `CreateWindow` to keep tags next to the title.
+
+**Settings → Window → Reduced motion** skips window, tab and section transitions. Rayfield saves this preference.
+
 ### Search
 
 Search matches control names, descriptions, aliases and tab names. It checks both the original and translated labels. You can type letters in order, like `wlkspd` for **Walk Speed**. For English words of five or more letters, search also accepts a single typo such as `voluem` for **Volume**.
