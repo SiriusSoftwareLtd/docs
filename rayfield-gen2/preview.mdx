@@ -38,6 +38,31 @@ Quote that line when you report anything you hit on preview.
 
 ## Developer controls in 1.3.0
 
+### Search
+
+Search matches control names, descriptions, aliases and tab names. It checks both the original and translated labels. You can type letters in order, like `wlkspd` for **Walk Speed**. For English words of five or more letters, search also accepts a single typo such as `voluem` for **Volume**.
+
+```lua
+tab:CreateSlider({
+    name = "Field of View",
+    aliases = { "FOV", "Camera zoom" },
+    range = { 70, 120 },
+    value = 90,
+})
+```
+
+### Keybind conflicts
+
+When you pick a key or mouse button another action uses, a notification names that action and your previous binding stays in place. Scripts and saved configurations can still share bindings. The menu key stays reserved.
+
+### Saved configurations and defaults
+
+In **Rayfield Settings**, saving over an existing configuration opens a confirmation dialog. **Cancel** leaves the file unchanged. Calling `window:Save(name)` directly still saves without a prompt.
+
+**Reset to defaults** asks before restoring script controls and collapsible sections to their initial values. Rayfield preferences and separate named configurations stay as they were. With autosave enabled, Gen2 saves the result to the default configuration once.
+
+Use `window:ResetDefaults()` to reset without a dialog. It returns `true` on success. On failure it returns `false` and a reason. `busy` means the window is loading or unloaded, `control` means a control could not reset, and `save` means the reset applied but the default file could not be saved.
+
 ### Conditional controls
 
 Pass a toggle to `visibleWhen` or `enabledWhen`. For other values, pass a source control and a test. The test receives the selected string for a single dropdown and a list for a multi-select dropdown.
