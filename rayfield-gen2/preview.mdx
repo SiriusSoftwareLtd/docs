@@ -65,19 +65,6 @@ local loot = tab:CreatePriority({
 
 The list uses its name as the default flag. With autosave enabled, the configuration stores the order, values and IDs. Priority lists support the same locks, visibility, change listeners and reset methods as other controls.
 
-### HUD
-
-Right-click a bound toggle to pin or unpin it. On touchscreens, press and hold the row. Drag the HUD by its title. The switch in the HUD controls the same toggle as the one in the window.
-
-```lua
-local hud = window:CreateHUD()
-local collect = tab:CreateToggle({ name = "Auto collect", value = true })
-hud:Bind(collect, { pinned = true, key = Enum.KeyCode.G })
-hud:CreateSettings(window:CreateTab({ name = "HUD" }))
-```
-
-The optional key toggles the control. The settings tab lets you adjust opacity and choose whether to show pinned controls, active features, keybinds and branding. On narrow screens, the HUD appears when you minimise or hide the window. Call `hud:Destroy()` to remove it and its settings.
-
 ### Named icons
 
 Use `rayfield:search` for a built-in icon. To add a provider, register relative paths to local PNG files before you create the controls.
