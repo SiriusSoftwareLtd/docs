@@ -38,36 +38,17 @@ Quote that line when you report anything you hit on preview.
 
 ## Developer controls in 1.3.0
 
-### Priority lists
-
-Use `CreatePriority` to put items in order. Drag a rank to move its row. Search matches names and values. The callback receives the ordered list when you finish an edit.
-
-```lua
-local loot = tab:CreatePriority({
-    name = "Loot priority",
-    flag = "LootPriority",
-    valueType = "dropdown",
-    valueOptions = { "Keep", "Sell", "Ignore" },
-    items = {
-        { Name = "Mythic Chest", Value = "Keep", Id = "chest" },
-        { Name = "Gold Coin", Value = "Sell", Id = "coin" },
-    },
-    callback = function(items)
-        if items[1] then print(items[1].Name, items[1].Value) end
-    end,
-})
-```
-
-- `valueType` defaults to `"text"`. Use `"none"` or `showValue = false` to hide values.
-- `allowAdd` and `allowRemove` default to `true`. Set `allowAddRemove = false` to hide both controls.
-- `placeholder` and `valuePlaceholder` set the hints in the add field and editable values.
-- `Get()` returns a copy. Use `Set(items)`, `Add(name, value)`, `Remove(name)`, `SetValue(name, value)` and `UpdateValueOptions(options)` to edit the list. Name-based edits affect the first match.
-
-The list uses its name as the default flag. With autosave enabled, the configuration stores the order, values and IDs. Priority lists support the same locks, visibility, change listeners and reset methods as other controls.
-
 ### Named icons
 
-Use `rayfield:search` for a built-in icon. To add a provider, register relative paths to local PNG files before you create the controls.
+Set `icon` to `"provider:name"`. Rayfield downloads and caches its built-in PNGs.
+
+```lua
+local settings = window:CreateTab({ name = "Settings", icon = "rayfield:settings" })
+```
+
+The `rayfield` provider includes `search`, `settings`, `check`, `close`, `chevron`, `config`, `colorpicker`, `dot`, `minimise`, `maximise`, `banner` and `rayfield`. Names are case-sensitive.
+
+For other providers, register relative paths to existing local PNGs before creating the controls. Each call replaces the provider’s list.
 
 ```lua
 Rayfield:RegisterIcons("music", { play = "icons/play.png" })
