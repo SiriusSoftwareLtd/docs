@@ -1,6 +1,6 @@
 ---
 title: Icons
-description: What an icon property accepts, and where icons come from.
+description: Choose a Roblox image ID, look up a Gen2 1.3 icon by name, or register your own PNGs.
 icon: image
 ---
 
@@ -8,54 +8,109 @@ import ForgeBanner from '/snippets/forge-banner.mdx'
 
 <ForgeBanner />
 
-Every `icon` property in Gen2 (windows, tabs, sections, elements, tags, notifications) takes an image. Gen2 has no icon set you pick by name, so a string like `"folder"` shows nothing.
+For a script that also runs in Roblox Studio, use a numeric image ID. Pass it to the `icon` property when you create a tab, button or other control that accepts an image.
 
 ```lua
-window:CreateTab({ name = "Files", icon = 93364949241311 })
-window:CreateTab({ name = "Servers", icon = "rbxassetid://93364949241311" })
-tab:CreateButton({ name = "Alert", icon = getcustomasset("my-icons/alert.png") })
+local home = window:CreateTab({ name = "Home", icon = 93364949241311 })
 ```
 
-## What it accepts
+## Image formats
 
-<ResponseField name="number">
-  A Roblox asset id.
-</ResponseField>
-
-<ResponseField name="rbxassetid://">
-  The same id as a string.
-</ResponseField>
-
-<ResponseField name="rbxasset://">
-  A local file, which is what `getcustomasset` returns. Used as given, in secure mode too.
-</ResponseField>
-
-<ResponseField name="rbxthumb://">
-  A Roblox thumbnail. Blocked in [secure mode](/rayfield-gen2/secure-mode).
-</ResponseField>
-
-`nil`, `0` or `""` means no icon.
-
-## Finding icons
-
-Any image uploaded to Roblox works: copy its asset id. For icons that match each other, upload a set from one icon family, such as Lucide. Upload them at 256 by 256 or larger, because a small image looks soft when it is scaled up.
-
-To keep your own images out of the asset list, save them with `writefile` and pass `getcustomasset(path)`. In [secure mode](/rayfield-gen2/secure-mode) this is the only way your own icons show.
-
-## Built-in icons
-
-These are the icons Gen2 draws its own interface with. Their ids work anywhere an icon does.
-
-| Icon | Id |
+| Value | Result |
 | --- | --- |
-| Close | `83277910885129` |
-| Minimise | `108115485663409` |
-| Maximise | `88738500661569` |
-| Settings | `129180860773723` |
-| Search | `100604009889706` |
-| Chevron | `88479147175134` |
-| Check | `125626312718314` |
-| Configurations | `125823673784681` |
-| Rayfield | `80387863064905` |
+| `93364949241311` | Roblox image ID |
+| `"rbxassetid://93364949241311"` | The same image as a URI |
+| `"rbxasset://…"` | Local asset URI |
+| `"rbxthumb://…"` | Roblox thumbnail |
+| `nil`, `0` or `""` | No icon |
 
-There is no built-in folder, server or home icon. Find those in an icon pack.
+Use an image your experience can load. [Secure mode](/rayfield-gen2/secure-mode) restricts raw IDs and thumbnails.
+
+## Named icons in Gen2 1.3
+
+<Note>
+  Named icons require a build containing [the 1.3 changes](https://github.com/SiriusSoftwareLtd/rayfield-gen2/pull/144). Stable 1.2.8 and preview 1.2.3 only accept the image formats above. See [how to check your build](/rayfield-gen2/preview#check-your-build).
+</Note>
+
+Use a short name for the default match. Include a provider to choose the artwork. Both examples below use the same name, but the second always uses Phosphor.
+
+```lua
+window:CreateTab({ name = "Home", icon = "house" })
+window:CreateTab({ name = "Properties", icon = "phosphor:house" })
+```
+
+Named icons use `getcustomasset` exclusively. Roblox Studio leaves them blank. To share a script between Studio and a supported 1.3 runtime, choose the image before creating the control.
+
+```lua
+local icon = if type(getcustomasset) == "function" then "house" else 93364949241311
+window:CreateTab({ name = "Home", icon = icon })
+```
+
+### Find an icon
+
+Open a name list and search with **⌘F** or **Ctrl+F**. Copy the entire line, including the prefix. The lists cover 40,112 names including aliases and size variants.
+
+| Name list | Example |
+| --- | --- |
+| [Lucide](https://raw.githubusercontent.com/SiriusSoftwareLtd/rayfield-gen2/icon-assets/names/lucide.txt) | `lucide:house` |
+| [Phosphor](https://raw.githubusercontent.com/SiriusSoftwareLtd/rayfield-gen2/icon-assets/names/phosphor.txt) | `phosphor:heart-fill` |
+| [Tabler](https://raw.githubusercontent.com/SiriusSoftwareLtd/rayfield-gen2/icon-assets/names/tabler.txt) | `tabler:brand-discord` |
+| [Fluent](https://raw.githubusercontent.com/SiriusSoftwareLtd/rayfield-gen2/icon-assets/names/fluent.txt) | `fluent:settings-20-filled` |
+
+The [GitHub catalog](https://github.com/SiriusSoftwareLtd/rayfield-gen2/tree/icon-assets) includes the PNGs, sources and licenses.
+
+### How names match
+
+Rayfield checks exact names in **Lucide → Phosphor → Tabler → Fluent** order. A prefix restricts the search to that provider. Use `ph:` as shorthand for `phosphor:`.
+
+| You enter | Rayfield selects | Why |
+| --- | --- | --- |
+| `house` | `lucide:house` | First exact match |
+| `ph:HeartFill` | `phosphor:heart-fill` | Camel case, spaces and underscores map to hyphens |
+| `discord` | `tabler:brand-discord` | Brand shortcut |
+| `fluent:settings-filled` | `fluent:settings-20-filled` | Fluent tries size 20 first |
+| `setings` | `lucide:settings` | One missing letter |
+
+If no exact name or shortcut matches, Rayfield ignores hyphens and checks for a single missing, extra, swapped or incorrect character. Typo correction requires at least four characters and the same first character. If several spellings fit, the icon stays blank.
+
+### Register local PNGs
+
+`Rayfield:RegisterIcons(provider, icons)` maps names to existing PNG files. Register the provider before creating controls. Use relative paths with a lowercase `.png` extension and no `..` segments.
+
+```lua
+Rayfield:RegisterIcons("music", {
+    play = "icons/play.png",
+    pause = "icons/pause.png",
+})
+
+local audio = window:CreateTab({ name = "Audio", icon = "music:play" })
+```
+
+Each call replaces the provider’s entire list. Local names are case-sensitive and require a prefix. The names `lucide`, `phosphor`, `ph`, `tabler`, `fluent` and `rayfield` are reserved.
+
+## Rayfield icons
+
+Use the numeric ID on 1.2 and in Studio. In 1.3, the `rayfield:` prefix selects the same artwork Rayfield uses in its interface. These names are case-sensitive.
+
+| Name in 1.3 | Image ID |
+| --- | --- |
+| `rayfield:banner` | `111263549366178` |
+| `rayfield:check` | `125626312718314` |
+| `rayfield:chevron` | `88479147175134` |
+| `rayfield:close` | `83277910885129` |
+| `rayfield:colorpicker` | `91452555903853` |
+| `rayfield:config` | `125823673784681` |
+| `rayfield:dot` | `91452555903853` |
+| `rayfield:maximise` | `88738500661569` |
+| `rayfield:minimise` | `108115485663409` |
+| `rayfield:rayfield` | `80387863064905` |
+| `rayfield:search` | `100604009889706` |
+| `rayfield:settings` | `129180860773723` |
+
+## Troubleshooting
+
+**The first icon takes a moment to appear.** Rayfield downloads the relevant name index and PNG on demand. It saves them to disk and shares simultaneous requests for the same file. Later uses in the same session reuse the registered asset.
+
+**All named icons are blank.** Check the build and whether the runtime supports `getcustomasset`, file access and downloads from `raw.githubusercontent.com`. Rayfield leaves a failed lookup blank. It never substitutes a Roblox ID.
+
+**Only one icon is blank or looks different.** Copy its exact prefixed name from the list. For local PNGs, check the path and capitalisation, and make sure a later registration still includes that name.
