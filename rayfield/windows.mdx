@@ -34,6 +34,7 @@ local Window = Rayfield:CreateWindow({
 
    DisableRayfieldPrompts = false,
    DisableBuildWarnings = false, -- Prevents Rayfield from emitting warnings when the script has a version mismatch with the interface.
+   DisableScriptSearch = false, -- Removes the RoScripts script search button from the topbar.
 
    -- ScriptID = "sid_xxxxxxxxxxxx", -- Your Script ID from developer.sirius.menu — enables analytics, managed keys, and script hosting
 
@@ -98,6 +99,10 @@ local Window = Rayfield:CreateWindow({
 
 <ResponseField name="DisableBuildWarnings" type="boolean">
   Prevents Rayfield from emitting warnings when there is a version mismatch between your script and the interface.
+</ResponseField>
+
+<ResponseField name="DisableScriptSearch" type="boolean">
+  Removes the RoScripts script search button from the topbar. Rayfield shows the button to some players, and it opens a search of scripts on [RoScripts](https://roscripts.io) in its own window.
 </ResponseField>
 
 <ResponseField name="ScriptID" type="string">
