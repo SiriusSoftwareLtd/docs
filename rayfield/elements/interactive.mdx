@@ -168,3 +168,5 @@ You can also access values through the flags table:
 ```lua
 Rayfield.Flags
 ```
+
+The table is filled only when `ConfigurationSaving.Enabled` is `true`, and only with elements that have a `Flag`. With saving off, it's empty, so read the element itself.
