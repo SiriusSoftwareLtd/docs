@@ -4,7 +4,7 @@ description: "Relevance-ranked full-text search across the catalogue."
 api: "GET https://api.roscripts.io/v1/scripts/search"
 ---
 
-Full-text search over titles, descriptions, tags, games, and creators. Typo-tolerant, with synonym handling (e.g. "autofarm" matches "auto farm"). Defaults to relevance (`accuracy`) sorting and annotates each result with the fields that matched.
+Search over titles, descriptions, tags, games, and creators, with the same results as roscripts.io. Synonyms and spacing are handled ("autofarm" matches "auto farm"), and so are game nicknames ("mm2"). Misspelt words are corrected when nothing matches them as typed. Defaults to relevance (`accuracy`) sorting and annotates each result with the fields that matched.
 
 ```bash
 curl "https://api.roscripts.io/v1/scripts/search?q=blox%20fruits&max=10"
@@ -29,12 +29,14 @@ Search is on a tighter per-minute budget than other endpoints (see [Rate limits]
 Same shape as [fetch](/scripts-api/endpoints/list#response), plus:
 
 <ResponseField name="result.query" type="string">The query you searched.</ResponseField>
-<ResponseField name="result.scripts[].matched" type="string[]">Which fields matched, e.g. `["title","tags"]`.</ResponseField>
+<ResponseField name="result.correctedQuery" type="string | null">What was searched for instead, when a word was misspelt ("blox fruts" gives `"blox fruits"`) or only the game in the query was recognised. Otherwise `null`.</ResponseField>
+<ResponseField name="result.scripts[].matched" type="string[]">Which fields matched: `title`, `description`, `tags`, `game`, `owner`.</ResponseField>
 
 ```json
 {
   "result": {
     "query": "blox fruits",
+    "correctedQuery": null,
     "scripts": [
       { "id": "lst_…", "title": "Blox Fruits Hub", "matched": ["title", "game"], "loadstring": "https://script.roscripts.io/…" }
     ],
