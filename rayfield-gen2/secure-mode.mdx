@@ -1,6 +1,6 @@
 ---
 title: Secure mode
-description: Ship a build with nothing an anti-cheat can trace back to Rayfield.
+description: Load Rayfield's icons and fonts from local files instead of Roblox asset ids.
 icon: shield-check
 ---
 
@@ -8,7 +8,7 @@ import ForgeBanner from '/snippets/forge-banner.mdx'
 
 <ForgeBanner />
 
-Anti-cheats fingerprint menus by the Roblox asset ids they reference, and by probing whether a known id is loaded with `ContentProvider:GetAssetFetchStatus`. Secure mode makes sure nothing loadable can be traced back to Rayfield.
+Anti-cheats fingerprint menus by the Roblox asset ids they reference, and by probing whether a known id is loaded with `ContentProvider:GetAssetFetchStatus`. Secure mode stops Rayfield loading its icons, fonts and avatars by asset id. It covers what Rayfield loads and prints. It does not hide what your script does.
 
 Turn it on by setting a global before you load Rayfield.
 
@@ -42,7 +42,7 @@ Instead of an `rbxthumb://` id, a headshot is fetched once through Roblox's thum
 
 Rayfield's brand font is a marketplace asset like any other, so secure mode never loads it by id. The window opens in a built-in Roblox font, the real faces download and cache locally, and they swap in together once every face is on disk. A first run shows the stand-in until that finishes; later runs read from disk and swap almost immediately.
 
-If any face cannot be cached, Rayfield keeps the stand-in rather than reaching for the remote font. The trade is a plainer typeface, never a traceable one.
+If any face cannot be cached, Rayfield keeps the stand-in rather than reaching for the remote font. The window keeps a plainer typeface.
 
 Pass `fallbackFont` if the default stand-in clashes with your look. It takes a `Font` or an `Enum.Font`.
 
