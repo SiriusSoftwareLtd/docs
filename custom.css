@@ -111,7 +111,7 @@ a.fg-card span[data-as="p"] {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  max-width: 21rem;
+  max-width: min(21rem, 52cqw);
   padding: 24px 28px;
 }
 
@@ -140,6 +140,7 @@ a.fg-card span[data-as="p"] {
   line-height: 1.25;
   letter-spacing: -0.015em;
   color: #ededed;
+  text-wrap: balance;
 }
 
 .fg-card-sub {
@@ -163,88 +164,101 @@ a.fg-card span[data-as="p"] {
   font-weight: 500;
 }
 
+/* Create, small and cut off by the card's edges. Square like Create itself. */
 .fg-card-art {
   position: absolute;
-  top: 22px;
-  right: -40px;
+  top: 24px;
+  left: max(54cqw, 100cqw - 320px);
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  width: 360px;
-  pointer-events: none;
-  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 35%);
-  mask-image: linear-gradient(90deg, transparent 0, #000 35%);
-}
-
-.fg-card-row {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  height: 42px;
-  padding: 0 14px;
-  border-radius: 12px;
-  background: #1e1e1e;
-  font-size: 13px;
-  color: #c6c6c6;
-  white-space: nowrap;
-}
-
-.fg-card-r2 {
-  margin-left: 36px;
-}
-
-.fg-card-r3 {
-  margin-left: 12px;
-}
-
-.fg-card-r3 img {
-  width: 26px;
-  height: 26px;
-  margin: 0 !important;
-  border-radius: 7px;
-}
-
-.fg-card-ic {
-  display: grid;
-  color: #939393;
-}
-
-.fg-card-ic svg {
-  width: 16px;
-  height: 16px;
-}
-
-.fg-card-mono {
-  font-family: "JetBrains Mono", ui-monospace, monospace;
-  font-size: 12px;
+  align-items: flex-start;
+  width: 352px;
+  padding: 14px 16px;
+  background: #060606;
+  box-shadow: 0 0 0 1px #2a2a2a;
+  font-size: 12.5px;
+  line-height: 18px;
   color: #ededed;
+  white-space: nowrap;
+  pointer-events: none;
 }
 
-.fg-card-chip {
+.fg-ai-ask {
+  margin-left: 40px;
+  padding: 8px 12px;
+  background: #171717;
+}
+
+.fg-ai-game {
+  display: block;
+  width: 100%;
+  margin-top: 12px;
+}
+
+.fg-ai-game img {
+  display: block;
+  width: 100%;
+  height: 70px;
+  margin: 0 !important;
+  border-radius: 0;
+  object-fit: cover;
+}
+
+.fg-ai-done {
+  margin-top: 12px;
+}
+
+.fg-ai-ticks {
+  display: flex;
+  gap: 16px;
+  margin-top: 4px;
+  color: #a3a3a3;
+}
+
+.fg-ai-ticks > span {
   display: inline-flex;
   align-items: center;
-  height: 22px;
-  padding: 0 9px;
-  border-radius: 980px;
-  background: #282828;
-  color: #ededed;
-  font-size: 12px;
+  gap: 6px;
 }
 
-.fg-card-q {
-  margin-left: auto;
-  color: #7e7e7e;
+.fg-ai-ticks svg {
+  color: #4ade80;
 }
 
-.fg-card-amt {
-  margin-left: auto;
-  color: #ededed;
+.fg-ai-row {
+  display: flex;
+  gap: 6px;
+  margin-top: 12px;
 }
 
-/* The rows need the card's width, not the window's: the docs column is narrow. */
-@container (max-width: 640px) {
-  .fg-card-art {
+.fg-ai-row > span {
+  padding: 8px 12px;
+  box-shadow: inset 0 0 0 1px #2a2a2a;
+}
+
+.fg-ai-row > .fg-ai-main {
+  background: #ffffff;
+  color: #060606;
+}
+
+/* The preview needs the card's width, not the window's: the docs column is narrow. */
+@container (max-width: 540px) {
+  .fg-card-l {
+    max-width: none;
+    padding: 20px 22px 130px;
+  }
+
+  .fg-card-more,
+  .fg-ai-game,
+  .fg-ai-row {
     display: none;
+  }
+
+  .fg-card-art {
+    top: auto;
+    bottom: -8px;
+    left: 22px;
+    width: 100cqw;
   }
 }
 
