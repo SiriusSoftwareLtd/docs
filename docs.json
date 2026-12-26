@@ -161,7 +161,6 @@
               "scripts-api/errors",
               "scripts-api/best-practices",
               "scripts-api/examples",
-              "scripts-api/scriptblox",
               "scripts-api/schema"
             ]
           },
@@ -225,6 +224,11 @@
     }
   },
   "redirects": [
+    {
+      "source": "/scripts-api/scriptblox",
+      "destination": "/scripts-api",
+      "permanent": false
+    },
     {
       "source": "/rayfield/heartbeat",
       "destination": "/rayfield/getting-started",
