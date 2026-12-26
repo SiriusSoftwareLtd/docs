@@ -24,7 +24,7 @@ It's **open**: no key is required to get started. An optional [API key](/scripts
 
 ## Credit RoScripts
 
-When you show scripts from the API on a website or in an app, credit RoScripts beside them. Link each script to its page, `https://roscripts.io/s/{slug}`, or put one line near the list that links to RoScripts:
+When you show scripts from the API on a website or in an app, credit RoScripts beside them. Link each script to its page, which is the `url` field on every script, or put one line near the list that links to RoScripts:
 
 ```html
 <a href="https://roscripts.io">Scripts from RoScripts</a>
@@ -62,6 +62,7 @@ All endpoints live under `/v1`. The version prefix is part of the contract — w
             "id": "lst_9f2c…",
             "title": "Blox Fruits Hub",
             "slug": "blox-fruits-hub",
+            "url": "https://roscripts.io/s/blox-fruits-hub",
             "scriptType": "free",
             "verified": true,
             "key": false,
@@ -105,12 +106,9 @@ All endpoints live under `/v1`. The version prefix is part of the contract — w
   </Card>
 </CardGroup>
 
-## Credit RoScripts
+## Already using ScriptBlox?
 
-The API is free. In return, wherever you show scripts from it:
-
-- show a visible link to RoScripts, such as `<a href="https://roscripts.io">Scripts from RoScripts</a>`
-- link each script to its page, `https://roscripts.io/s/{slug}`, where people can see what Scriptsight found
+The two APIs take nearly the same parameters, so you can show results from both. See [Use it with ScriptBlox](/scripts-api/scriptblox).
 
 ## How it compares
 

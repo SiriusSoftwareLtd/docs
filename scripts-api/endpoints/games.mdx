@@ -11,7 +11,7 @@ GET https://api.roscripts.io/v1/games
 
 Lists every game that has at least one live script, ordered by 30-day view volume.
 
-Each game also has a page on RoScripts at `roscripts.io/g/{placeId}`, for example [Murder Mystery 2](https://roscripts.io/g/142823291-murder-mystery-2), [Blox Fruits](https://roscripts.io/g/2753915549-blox-fruits) and [Rivals](https://roscripts.io/g/17625359962-rivals).
+`url` is the game's page on RoScripts, for example [Murder Mystery 2](https://roscripts.io/g/142823291-murder-mystery-2), [Blox Fruits](https://roscripts.io/g/2753915549-blox-fruits) and [Rivals](https://roscripts.io/g/17625359962-rivals).
 
 <ParamField query="page" type="integer" default="1" />
 <ParamField query="max" type="integer" default="50">Up to 200.</ParamField>
@@ -20,7 +20,7 @@ Each game also has a page on RoScripts at `roscripts.io/g/{placeId}`, for exampl
 {
   "result": {
     "games": [
-      { "placeId": 2753915549, "name": "Blox Fruits", "image": "https://…", "scriptCount": 64, "views": 182304 }
+      { "placeId": 2753915549, "name": "Blox Fruits", "image": "https://…", "url": "https://roscripts.io/g/2753915549-blox-fruits", "scriptCount": 64, "views": 182304 }
     ],
     "page": 1, "max": 50, "total": 1208, "totalPages": 25, "nextPage": 2
   }
@@ -38,7 +38,7 @@ GET https://api.roscripts.io/v1/games/{placeId}
 <ParamField path="placeId" type="integer" required>Roblox place id.</ParamField>
 
 ```json
-{ "result": { "game": { "placeId": 2753915549, "name": "Blox Fruits", "image": "https://…", "scriptCount": 64, "views": 182304 } } }
+{ "result": { "game": { "placeId": 2753915549, "name": "Blox Fruits", "image": "https://…", "url": "https://roscripts.io/g/2753915549-blox-fruits", "scriptCount": 64, "views": 182304 } } }
 ```
 
 Returns `404` if no live scripts exist for that game.

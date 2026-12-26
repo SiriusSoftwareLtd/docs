@@ -10,6 +10,7 @@ List and detail endpoints return scripts in a single consistent shape. Detail en
   "id": "lst_9f2c4a1b7d6e5f0a1234abcd",
   "slug": "blox-fruits-hub",
   "shortId": "Ab3xK9q",
+  "url": "https://roscripts.io/s/blox-fruits-hub",
   "title": "Blox Fruits Hub",
   "description": "Auto-farm, teleports, and a clean UI.",
   "scriptType": "free",
@@ -26,11 +27,11 @@ List and detail endpoints return scripts in a single consistent shape. Detail en
   "saveCount": 880,
   "commentCount": 47,
   "score": 4.213,
-  "game": { "placeId": 2753915549, "name": "Blox Fruits", "image": "https://…" },
+  "game": { "placeId": 2753915549, "name": "Blox Fruits", "image": "https://…", "url": "https://roscripts.io/g/2753915549-blox-fruits" },
   "image": "https://roscripts.io/api/listings/lst_…/thumbnail?v=1748400000",
   "tags": ["auto-farm", "teleport"],
   "ui": "Rayfield",
-  "owner": { "username": "somedev", "verified": true, "pro": true, "avatar": "https://…" },
+  "owner": { "username": "somedev", "verified": true, "pro": true, "avatar": "https://…", "url": "https://roscripts.io/u/somedev" },
   "loadstring": "https://script.roscripts.io/Ab3xK9q",
   "rawUrl": "https://api.roscripts.io/v1/scripts/lst_…/raw",
   "marketplaceUrl": null,
@@ -50,6 +51,10 @@ List and detail endpoints return scripts in a single consistent shape. Detail en
 </ResponseField>
 <ResponseField name="shortId" type="string | null">
   Short code behind the `loadstring` URL (`script.roscripts.io/{shortId}`).
+</ResponseField>
+
+<ResponseField name="url" type="string">
+  The script's page on RoScripts. [Link to it](/scripts-api#credit-roscripts) wherever you show the script.
 </ResponseField>
 
 ## Content
@@ -84,10 +89,10 @@ List and detail endpoints return scripts in a single consistent shape. Detail en
 ## Game & creator
 
 <ResponseField name="game" type="object | null">
-  `{ placeId, name, image }`, or `null` for universal scripts.
+  `{ placeId, name, image, url }`, or `null` for universal scripts.
 </ResponseField>
 <ResponseField name="owner" type="object | null">
-  `{ username, verified, pro, avatar }`. We never expose internal user ids or emails.
+  `{ username, verified, pro, avatar, url }`. `url` is `null` for a script imported from another site. We never expose internal user ids or emails.
 </ResponseField>
 
 ## Links

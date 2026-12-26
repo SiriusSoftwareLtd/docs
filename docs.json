@@ -161,6 +161,7 @@
               "scripts-api/errors",
               "scripts-api/best-practices",
               "scripts-api/examples",
+              "scripts-api/scriptblox",
               "scripts-api/schema"
             ]
           },

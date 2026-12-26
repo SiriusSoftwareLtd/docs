@@ -7,7 +7,7 @@ Follow these and your integration will be fast, cheap, and resilient — and you
 
 ## Credit RoScripts
 
-Show where your scripts come from: link each one to its page on roscripts.io, or add a "Scripts from RoScripts" line that links to `https://roscripts.io`. In a Roblox game, name RoScripts instead. See [Credit RoScripts](/scripts-api#credit-roscripts).
+Show where your scripts come from: link each one to its page (`script.url`), or add a "Scripts from RoScripts" line that links to `https://roscripts.io`. In a Roblox game, name RoScripts instead. See [Credit RoScripts](/scripts-api#credit-roscripts).
 
 ## Cache everything
 
@@ -79,7 +79,7 @@ Combine `mode`, `key`, `universal`, `verified`, `patched`, `placeId`, `game`, `t
 Only need a few fields for a list view? Ask for them:
 
 ```bash
-curl "https://api.roscripts.io/v1/scripts?fields=id,title,slug,image,loadstring&max=50"
+curl "https://api.roscripts.io/v1/scripts?fields=id,title,url,image,loadstring&max=50"
 ```
 
 `id` is always included so you can correlate results.
