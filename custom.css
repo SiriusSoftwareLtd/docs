@@ -1,8 +1,16 @@
-/* ── Sirius Sans ── docs.json loads weight 400 too, but shows another font first */
+/* ── Sirius Sans ── weight 400 repeats the face docs.json adds, which shows another font first */
 @font-face {
   font-family: 'Sirius Sans';
   src: url('/fonts/sirius-sans.woff2') format('woff2');
-  font-weight: 100 900;
+  font-weight: 401 900;
+  font-style: normal;
+  font-display: block;
+}
+
+@font-face {
+  font-family: 'Sirius Sans';
+  src: url('/fonts/sirius-sans.woff2') format('woff2');
+  font-weight: 400;
   font-style: normal;
   font-display: block;
 }
