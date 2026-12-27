@@ -15,6 +15,22 @@
   font-display: block;
 }
 
+/* ── Code font ── Mintlify's own file, held back until it loads instead of showing another font first */
+@font-face {
+  font-family: 'Paper Mono';
+  src: url('/_mintlify/assets/fonts/PaperMono-Variable.woff2') format('woff2');
+  font-weight: 100 800;
+  font-display: block;
+}
+
+/* ── Wide pages ── Mintlify caps this column with :last-child, which matches only once the page has
+   finished downloading, so it was drawn wide and then narrowed */
+@media (min-width: 1024px) {
+  .is-wide ~ div > #content-container {
+    max-width: 54rem;
+  }
+}
+
 /* ── Sidebar group headers vs page links ─────────────────── */
 /* Group headers are not <a> tags — make them small, muted, uppercase */
 aside p,
