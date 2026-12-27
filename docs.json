@@ -21,8 +21,8 @@
   },
   "favicon": "/favicon.svg",
   "fonts": {
-    "family": "Unica77LL",
-    "source": "/fonts/Unica77LL-Regular.woff2",
+    "family": "Sirius Sans",
+    "source": "/fonts/sirius-sans.woff2",
     "format": "woff2",
     "weight": 400
   },

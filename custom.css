@@ -1,16 +1,8 @@
-/* ── Unica77 medium/light weights (regular loaded via docs.json) ── */
+/* ── Sirius Sans above weight 400 (400 is loaded via docs.json) ── */
 @font-face {
-  font-family: 'Unica77';
-  src: url('/fonts/Unica77LL-Medium.woff2') format('woff2');
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Unica77';
-  src: url('/fonts/Unica77LL-Light.woff2') format('woff2');
-  font-weight: 300;
+  font-family: 'Sirius Sans';
+  src: url('/fonts/sirius-sans.woff2') format('woff2');
+  font-weight: 401 900;
   font-style: normal;
   font-display: swap;
 }
@@ -128,7 +120,7 @@ a.fg-card span[data-as="p"] {
 }
 
 .fg-card-word {
-  font-family: "Unbounded", Inter, sans-serif;
+  font-family: "Unbounded", "Sirius Sans", sans-serif;
   font-weight: 600;
   font-size: 13px;
   letter-spacing: -0.01em;
