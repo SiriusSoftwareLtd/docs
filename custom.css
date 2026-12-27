@@ -1,10 +1,10 @@
-/* ── Sirius Sans above weight 400 (400 is loaded via docs.json) ── */
+/* ── Sirius Sans ── docs.json loads weight 400 too, but shows another font first */
 @font-face {
   font-family: 'Sirius Sans';
   src: url('/fonts/sirius-sans.woff2') format('woff2');
-  font-weight: 401 900;
+  font-weight: 100 900;
   font-style: normal;
-  font-display: swap;
+  font-display: block;
 }
 
 /* ── Sidebar group headers vs page links ─────────────────── */
@@ -74,7 +74,7 @@ header a[href="https://discord.sirius.menu"]:hover {
   font-family: "Unbounded";
   src: url("/fonts/unbounded-600.woff2") format("woff2");
   font-weight: 600;
-  font-display: swap;
+  font-display: block;
 }
 
 a.fg-card {
