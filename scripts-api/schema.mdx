@@ -28,7 +28,7 @@ List and detail endpoints return scripts in a single consistent shape. Detail en
   "commentCount": 47,
   "score": 4.213,
   "game": { "placeId": 2753915549, "name": "Blox Fruits", "image": "https://…", "url": "https://roscripts.io/g/2753915549-blox-fruits" },
-  "image": "https://roscripts.io/api/listings/lst_…/thumbnail?v=1748400000",
+  "image": "https://roscripts.io/og/t/lst_….jpg?v=1748400000",
   "tags": ["auto-farm", "teleport"],
   "ui": "Rayfield",
   "owner": { "username": "somedev", "verified": true, "pro": true, "avatar": "https://…", "url": "https://roscripts.io/u/somedev" },
@@ -64,7 +64,7 @@ List and detail endpoints return scripts in a single consistent shape. Detail en
 <ResponseField name="body" type="string">Long-form markdown description. **Detail endpoint only.**</ResponseField>
 <ResponseField name="tags" type="string[]" />
 <ResponseField name="ui" type="string | null">UI library, e.g. `Rayfield`.</ResponseField>
-<ResponseField name="image" type="string | null">16:9 thumbnail URL, or `null` if the listing uses an auto-generated card.</ResponseField>
+<ResponseField name="image" type="string | null">Thumbnail URL: a JPEG 960 pixels wide, with a small RoScripts.io mark in the top right corner. `null` if the script has no thumbnail.</ResponseField>
 
 ## Classification & trust
 
